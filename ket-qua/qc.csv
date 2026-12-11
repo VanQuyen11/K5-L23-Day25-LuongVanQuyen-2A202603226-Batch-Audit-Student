@@ -1,61 +1,61 @@
 lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
-lo1,s01f29,p6,Car,07bf7f655ec2b7c4e0679f849910688be6c9964ab8dc34941aaff40c221d080e,,,,
-lo1,s01f29,p24,Car,07bf7f655ec2b7c4e0679f849910688be6c9964ab8dc34941aaff40c221d080e,,,,
-lo1,s01f29,p33,Car,07bf7f655ec2b7c4e0679f849910688be6c9964ab8dc34941aaff40c221d080e,,,,
-lo1,s01f59,p22,Cyclist,07bf7f655ec2b7c4e0679f849910688be6c9964ab8dc34941aaff40c221d080e,,,,
-lo1,s01f59,p30,Car,07bf7f655ec2b7c4e0679f849910688be6c9964ab8dc34941aaff40c221d080e,,,,
-lo1,s01f59,p40,Car,07bf7f655ec2b7c4e0679f849910688be6c9964ab8dc34941aaff40c221d080e,,,,
-lo1,s03f21,p1,Car,07bf7f655ec2b7c4e0679f849910688be6c9964ab8dc34941aaff40c221d080e,,,,
-lo1,s03f21,p28,Car,07bf7f655ec2b7c4e0679f849910688be6c9964ab8dc34941aaff40c221d080e,,,,
-lo1,s03f49,p18,Cyclist,07bf7f655ec2b7c4e0679f849910688be6c9964ab8dc34941aaff40c221d080e,,,,
-lo1,s05f39,p38,Pedestrian,07bf7f655ec2b7c4e0679f849910688be6c9964ab8dc34941aaff40c221d080e,,,,
-lo2,s01f05,p2,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f05,p4,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f44,p11,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f44,p27,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s02f22,p10,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s04f12,p12,Truck,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s05f28,p1,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s05f28,p7,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s05f28,p8,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo3,s01f33,p10,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s01f33,p18,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s03f14,p2,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s03f45,p12,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s03f45,p14,Pedestrian,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s03f45,p18,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s03f45,p37,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s03f45,p38,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s03f45,p40,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s04f59,p11,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo3,s04f59,p17,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,,,,
-lo4,s02f06,p6,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,,,,
-lo4,s02f27,p7,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,,,,
-lo4,s02f27,p14,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,,,,
-lo4,s02f27,p24,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,,,,
-lo4,s02f27,p27,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,,,,
-lo4,s03f52,p1,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,,,,
-lo4,s03f52,p8,Cyclist,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,,,,
-lo4,s03f52,p24,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,,,,
-lo4,s03f52,p35,Pedestrian,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,,,,
-lo4,s04f07,p25,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,,,,
-lo5,s01f18,p5,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s01f18,p13,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s01f40,p16,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s01f40,p38,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s02f33,p26,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s02f33,p29,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s04f13,p13,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s04f58,p6,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s04f58,p16,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s05f19,p2,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo5,s05f19,p7,Pedestrian,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,,,,
-lo6,s01f43,p6,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,,,,
-lo6,s01f56,p13,Cyclist,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,,,,
-lo6,s02f34,p7,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,,,,
-lo6,s02f34,p17,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,,,,
-lo6,s03f57,p3,Cyclist,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,,,,
-lo6,s03f57,p14,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,,,,
-lo6,s03f57,p38,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,,,,
-lo6,s05f41,p4,Cyclist,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,,,,
-lo6,s05f41,p27,Cyclist,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,,,,
+lo1,s01f59,p24,Car,7a5b2488c01fd00d4e109ecc402dbca43dbb14a1d0d2812a698c054509333105,Codex-QC,OK,,Theo dõi mẫu 3 của lượt 3; Box phù hợp với vật thể và điểm quan sát được.
+lo1,s01f59,p32,Car,7a5b2488c01fd00d4e109ecc402dbca43dbb14a1d0d2812a698c054509333105,Codex-QC,,,"Theo dõi mẫu 4 của lượt 3; Chưa đủ căn cứ chốt hình học hoặc lớp do che khuất/điểm thưa; giữ để xác minh, không tính OK."
+lo1,s03f21,p5,Car,7a5b2488c01fd00d4e109ecc402dbca43dbb14a1d0d2812a698c054509333105,Codex-QC,OK,,Theo dõi mẫu 5 của lượt 3; Box phù hợp với vật thể và điểm quan sát được.
+lo1,s03f21,p7,Car,7a5b2488c01fd00d4e109ecc402dbca43dbb14a1d0d2812a698c054509333105,Codex-QC,OK,,Theo dõi mẫu 6 của lượt 3; Box phù hợp với vật thể và điểm quan sát được.
+lo2,s01f05,p2,Car,acf8d4f9287bd149e15f88a7acb8087271817de123794adc0b362ab6b8de7b57,Codex-QC,OK,,Theo dõi mẫu 10 của lượt 3; Box phù hợp với vật thể và điểm quan sát được.
+lo2,s01f05,p4,Car,acf8d4f9287bd149e15f88a7acb8087271817de123794adc0b362ab6b8de7b57,Codex-QC,,,"Theo dõi mẫu 11 của lượt 3; Chưa đủ căn cứ chốt hình học hoặc lớp do che khuất/điểm thưa; giữ để xác minh, không tính OK."
+lo2,s01f05,p10,Car,acf8d4f9287bd149e15f88a7acb8087271817de123794adc0b362ab6b8de7b57,Codex-QC,OK,,Theo dõi mẫu 12 của lượt 3; Box phù hợp với vật thể và điểm quan sát được.
+lo2,s01f44,p11,Car,acf8d4f9287bd149e15f88a7acb8087271817de123794adc0b362ab6b8de7b57,Codex-QC,,,"Theo dõi mẫu 13 của lượt 3; Chưa đủ căn cứ chốt hình học hoặc lớp do che khuất/điểm thưa; giữ để xác minh, không tính OK."
+lo2,s04f12,p12,Truck,acf8d4f9287bd149e15f88a7acb8087271817de123794adc0b362ab6b8de7b57,Codex-QC,,,"Theo dõi mẫu 14 của lượt 3; Chưa đủ căn cứ chốt hình học hoặc lớp do che khuất/điểm thưa; giữ để xác minh, không tính OK."
+lo2,s05f28,p1,Car,acf8d4f9287bd149e15f88a7acb8087271817de123794adc0b362ab6b8de7b57,Codex-QC,OK,,Theo dõi mẫu 15 của lượt 3; Box phù hợp với vật thể và điểm quan sát được.
+lo2,s05f28,p7,Car,acf8d4f9287bd149e15f88a7acb8087271817de123794adc0b362ab6b8de7b57,Codex-QC,OK,,Theo dõi mẫu 16 của lượt 3; Box phù hợp với vật thể và điểm quan sát được.
+lo2,s05f28,p8,Bus,acf8d4f9287bd149e15f88a7acb8087271817de123794adc0b362ab6b8de7b57,Codex-QC,E3,chinh,"Minibus dài 6,35 m ngoài bảng Bus; giữ kích thước quan sát thực, không kéo dài tới 11 m theo model vì sẽ bao cả xe phía trước. Cần thống nhất quy ước lớp."
+lo2,s05f28,p19,Car,acf8d4f9287bd149e15f88a7acb8087271817de123794adc0b362ab6b8de7b57,Codex-QC,,,"Theo dõi mẫu 18 của lượt 3; Chưa đủ căn cứ chốt hình học hoặc lớp do che khuất/điểm thưa; giữ để xác minh, không tính OK."
+lo3,s01f33,p10,Car,0d6d10408fa56fee2a316231f25e2e6c5aec76f4a57b896c2ff81a554641e854,Codex-QC,OK,,Theo dõi mẫu 19 của lượt 3; Box phù hợp với vật thể và điểm quan sát được.
+lo3,s03f14,p2,Car,0d6d10408fa56fee2a316231f25e2e6c5aec76f4a57b896c2ff81a554641e854,Codex-QC,OK,,Theo dõi mẫu 20 của lượt 3; Box phù hợp với vật thể và điểm quan sát được.
+lo3,s03f14,p3,Car,0d6d10408fa56fee2a316231f25e2e6c5aec76f4a57b896c2ff81a554641e854,Codex-QC,,,"Theo dõi mẫu 21 của lượt 3; Chưa đủ căn cứ chốt hình học hoặc lớp do che khuất/điểm thưa; giữ để xác minh, không tính OK."
+lo3,s03f45,p13,Car,0d6d10408fa56fee2a316231f25e2e6c5aec76f4a57b896c2ff81a554641e854,Codex-QC,OK,,Theo dõi mẫu 22 của lượt 3; Box phù hợp với vật thể và điểm quan sát được.
+lo3,s04f59,p4,Car,0d6d10408fa56fee2a316231f25e2e6c5aec76f4a57b896c2ff81a554641e854,Codex-QC,OK,,Theo dõi mẫu 25 của lượt 3; Box phù hợp với vật thể và điểm quan sát được.
+lo3,s04f59,p6,Car,0d6d10408fa56fee2a316231f25e2e6c5aec76f4a57b896c2ff81a554641e854,Codex-QC,OK,,Theo dõi mẫu 27 của lượt 3; Box phù hợp với vật thể và điểm quan sát được.
+lo3,s05f24,p17,Car,0d6d10408fa56fee2a316231f25e2e6c5aec76f4a57b896c2ff81a554641e854,Codex-QC,,,"Theo dõi mẫu 30 của lượt 3; Chưa đủ căn cứ chốt hình học hoặc lớp do che khuất/điểm thưa; giữ để xác minh, không tính OK."
+lo4,s02f06,p6,Car,16367fe6bf5ad6a1cbae939635ae83ba3cca75d630b0e6768d7889f8b47352d4,Codex-QC,OK,,Theo dõi mẫu 31 của lượt 3; Box phù hợp với vật thể và điểm quan sát được.
+lo4,s02f27,p7,Car,16367fe6bf5ad6a1cbae939635ae83ba3cca75d630b0e6768d7889f8b47352d4,Codex-QC,OK,,Theo dõi mẫu 32 của lượt 3; Box phù hợp với vật thể và điểm quan sát được.
+lo4,s02f27,p27,Car,16367fe6bf5ad6a1cbae939635ae83ba3cca75d630b0e6768d7889f8b47352d4,Codex-QC,,,"Theo dõi mẫu 33 của lượt 3; Chưa đủ căn cứ chốt hình học hoặc lớp do che khuất/điểm thưa; giữ để xác minh, không tính OK."
+lo4,s03f52,p1,Car,16367fe6bf5ad6a1cbae939635ae83ba3cca75d630b0e6768d7889f8b47352d4,Codex-QC,,,"Theo dõi mẫu 34 của lượt 3; Chưa đủ căn cứ chốt hình học hoặc lớp do che khuất/điểm thưa; giữ để xác minh, không tính OK."
+lo4,s03f52,p22,Car,16367fe6bf5ad6a1cbae939635ae83ba3cca75d630b0e6768d7889f8b47352d4,Codex-QC,,,"Theo dõi mẫu 38 của lượt 3; Chưa đủ căn cứ chốt hình học hoặc lớp do che khuất/điểm thưa; giữ để xác minh, không tính OK."
+lo4,s04f27,p5,Car,16367fe6bf5ad6a1cbae939635ae83ba3cca75d630b0e6768d7889f8b47352d4,Codex-QC,OK,,Theo dõi mẫu 40 của lượt 3; Box phù hợp với vật thể và điểm quan sát được.
+lo5,s01f18,p13,Car,73dda332d19a1eeb6abc3b650d054d703acee9a70c299eff03f1c0a0a8de6816,Codex-QC,,,"Theo dõi mẫu 41 của lượt 3; Chưa đủ căn cứ chốt hình học hoặc lớp do che khuất/điểm thưa; giữ để xác minh, không tính OK."
+lo5,s01f40,p9,Car,73dda332d19a1eeb6abc3b650d054d703acee9a70c299eff03f1c0a0a8de6816,Codex-QC,,,"Theo dõi mẫu 42 của lượt 3; Chưa đủ căn cứ chốt hình học hoặc lớp do che khuất/điểm thưa; giữ để xác minh, không tính OK."
+lo5,s04f13,p5,Car,73dda332d19a1eeb6abc3b650d054d703acee9a70c299eff03f1c0a0a8de6816,Codex-QC,OK,,Theo dõi mẫu 46 của lượt 3; Box phù hợp với vật thể và điểm quan sát được.
+lo5,s04f13,p11,Car,73dda332d19a1eeb6abc3b650d054d703acee9a70c299eff03f1c0a0a8de6816,Codex-QC,OK,,Theo dõi mẫu 47 của lượt 3; Box phù hợp với vật thể và điểm quan sát được.
+lo5,s04f13,p18,Car,73dda332d19a1eeb6abc3b650d054d703acee9a70c299eff03f1c0a0a8de6816,Codex-QC,,,"Theo dõi mẫu 48 của lượt 3; Chưa đủ căn cứ chốt hình học hoặc lớp do che khuất/điểm thưa; giữ để xác minh, không tính OK."
+lo5,s05f19,p13,Car,73dda332d19a1eeb6abc3b650d054d703acee9a70c299eff03f1c0a0a8de6816,Codex-QC,OK,,Theo dõi mẫu 50 của lượt 3; Box phù hợp với vật thể và điểm quan sát được.
+lo6,s01f43,p6,Car,e232ca1dbb225d3b94b6e271ebc61c14738bc2840670febfcf4694b9d6f82bc1,Codex-QC,OK,,Theo dõi mẫu 52 của lượt 3; Box phù hợp với vật thể và điểm quan sát được.
+lo6,s01f43,p11,Car,e232ca1dbb225d3b94b6e271ebc61c14738bc2840670febfcf4694b9d6f82bc1,Codex-QC,OK,,Theo dõi mẫu 53 của lượt 3; Box phù hợp với vật thể và điểm quan sát được.
+lo6,s01f56,p13,Cyclist,e232ca1dbb225d3b94b6e271ebc61c14738bc2840670febfcf4694b9d6f82bc1,Codex-QC,,,"Theo dõi mẫu 54 của lượt 3; Chưa đủ căn cứ chốt hình học hoặc lớp do che khuất/điểm thưa; giữ để xác minh, không tính OK."
+lo6,s03f57,p10,Car,e232ca1dbb225d3b94b6e271ebc61c14738bc2840670febfcf4694b9d6f82bc1,Codex-QC,OK,,Theo dõi mẫu 58 của lượt 3; Box phù hợp với vật thể và điểm quan sát được.
+lo6,s05f41,p12,Car,e232ca1dbb225d3b94b6e271ebc61c14738bc2840670febfcf4694b9d6f82bc1,Codex-QC,,,"Theo dõi mẫu 60 của lượt 3; Chưa đủ căn cứ chốt hình học hoặc lớp do che khuất/điểm thưa; giữ để xác minh, không tính OK."
+lo1,s01f59,p9,Cyclist,7a5b2488c01fd00d4e109ecc402dbca43dbb14a1d0d2812a698c054509333105,Codex-QC,,,Che khuất/điểm thưa; chưa đủ bằng chứng sửa hình học. Không tính OK.
+lo1,s03f21,p11,Car,7a5b2488c01fd00d4e109ecc402dbca43dbb14a1d0d2812a698c054509333105,Codex-QC,,,Che khuất/điểm thưa; chưa đủ bằng chứng sửa hình học. Không tính OK.
+lo3,s05f12,p5,Car,0d6d10408fa56fee2a316231f25e2e6c5aec76f4a57b896c2ff81a554641e854,Codex-QC,OK,,Camera và LiDAR phù hợp vật thể quan sát được.
+lo4,s02f27,p23,Car,16367fe6bf5ad6a1cbae939635ae83ba3cca75d630b0e6768d7889f8b47352d4,Codex-QC,,,Che khuất/điểm thưa; chưa đủ bằng chứng sửa hình học. Không tính OK.
+lo6,s04f47,p18,Car,e232ca1dbb225d3b94b6e271ebc61c14738bc2840670febfcf4694b9d6f82bc1,Codex-QC,,,Che khuất/điểm thưa; chưa đủ bằng chứng sửa hình học. Không tính OK.
+lo2,s02f22,p4,Car,acf8d4f9287bd149e15f88a7acb8087271817de123794adc0b362ab6b8de7b57,Codex-QC,OK,,Camera và LiDAR phù hợp vật thể quan sát được.
+lo2,s04f12,p17,Car,acf8d4f9287bd149e15f88a7acb8087271817de123794adc0b362ab6b8de7b57,Codex-QC,OK,,Đã sửa E4 Truck → Car: SUV BMW; box khớp thân xe và LiDAR.
+lo5,s04f13,p7,Car,73dda332d19a1eeb6abc3b650d054d703acee9a70c299eff03f1c0a0a8de6816,Codex-QC,OK,,Camera và LiDAR phù hợp vật thể quan sát được.
+lo4,s03f52,p3,Car,16367fe6bf5ad6a1cbae939635ae83ba3cca75d630b0e6768d7889f8b47352d4,Codex-QC,,,Che khuất/điểm thưa; chưa đủ bằng chứng sửa hình học. Không tính OK.
+lo6,s01f43,p34,Car,e232ca1dbb225d3b94b6e271ebc61c14738bc2840670febfcf4694b9d6f82bc1,Codex-QC,,,Che khuất/điểm thưa; chưa đủ bằng chứng sửa hình học. Không tính OK.
+lo1,s05f39,p37,Car,7a5b2488c01fd00d4e109ecc402dbca43dbb14a1d0d2812a698c054509333105,Codex-QC,OK,,Camera và LiDAR phù hợp vật thể quan sát được.
+lo4,s04f27,p4,Car,16367fe6bf5ad6a1cbae939635ae83ba3cca75d630b0e6768d7889f8b47352d4,Codex-QC,,,Che khuất/điểm thưa; chưa đủ bằng chứng sửa hình học. Không tính OK.
+lo1,s03f21,p14,Car,7a5b2488c01fd00d4e109ecc402dbca43dbb14a1d0d2812a698c054509333105,Codex-QC,OK,,Box phù hợp xe và điểm quan sát được.
+lo3,s05f12,p2,Pedestrian,0d6d10408fa56fee2a316231f25e2e6c5aec76f4a57b896c2ff81a554641e854,Codex-QC,,,Chưa đủ bằng chứng do che khuất/điểm thưa; không tính OK.
+lo4,s05f09,p12,Car,16367fe6bf5ad6a1cbae939635ae83ba3cca75d630b0e6768d7889f8b47352d4,Codex-QC,OK,,Box phù hợp xe và điểm quan sát được.
+lo1,s05f39,p5,Car,7a5b2488c01fd00d4e109ecc402dbca43dbb14a1d0d2812a698c054509333105,Codex-QC,,,Chưa đủ bằng chứng do che khuất/điểm thưa; không tính OK.
+lo2,s01f44,p26,Cyclist,acf8d4f9287bd149e15f88a7acb8087271817de123794adc0b362ab6b8de7b57,Codex-QC,,,Chưa đủ bằng chứng do che khuất/điểm thưa; không tính OK.
+lo3,s05f12,p8,Car,0d6d10408fa56fee2a316231f25e2e6c5aec76f4a57b896c2ff81a554641e854,Codex-QC,OK,,Box phù hợp xe quan sát trên camera và LiDAR.
+lo2,s02f22,p2,Car,acf8d4f9287bd149e15f88a7acb8087271817de123794adc0b362ab6b8de7b57,Codex-QC,OK,,Box phù hợp xe quan sát trên camera và LiDAR.
+lo4,s02f27,p9,Car,16367fe6bf5ad6a1cbae939635ae83ba3cca75d630b0e6768d7889f8b47352d4,Codex-QC,OK,,Box phù hợp xe quan sát trên camera và LiDAR.
+lo5,s05f19,p8,Car,73dda332d19a1eeb6abc3b650d054d703acee9a70c299eff03f1c0a0a8de6816,Codex-QC,OK,,Box phù hợp xe quan sát trên camera và LiDAR.
+lo6,s01f43,p10,Car,e232ca1dbb225d3b94b6e271ebc61c14738bc2840670febfcf4694b9d6f82bc1,Codex-QC,OK,,Box phù hợp xe quan sát trên camera và LiDAR.
+lo2,s01f05,p9,Car,acf8d4f9287bd149e15f88a7acb8087271817de123794adc0b362ab6b8de7b57,Codex-QC,OK,,Xe van phù hợp box trên camera và LiDAR; mẫu bù cuối lượt 8.

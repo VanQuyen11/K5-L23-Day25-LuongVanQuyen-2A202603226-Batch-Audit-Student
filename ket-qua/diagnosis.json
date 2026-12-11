@@ -1,88 +1,264 @@
 {
   "group": "LuongVanQuyen-2A202603226",
-  "status": "draft_pending_visual_confirmation_and_qc",
+  "status": "corrected_and_synced_qc_incomplete",
   "lots": {
     "lo1": {
       "flag": true,
       "type": "L-XY",
-      "scope": "cần xác minh phạm vi class",
+      "scope": "Dịch XY toàn lô đã được đối chiếu",
       "fix": {
-        "drop": [
-          "s01f29:p18"
-        ]
+        "dx": -0.3,
+        "dy": 0.4,
+        "removed_pp_id": [
+          "233",
+          "404",
+          "986",
+          "683"
+        ],
+        "round2_removed": [
+          {
+            "frame": "s01f29",
+            "pp_id": 313,
+            "cvat_shape_id": 245125
+          },
+          {
+            "frame": "s01f59",
+            "pp_id": 419,
+            "cvat_shape_id": 245197
+          },
+          {
+            "frame": "s03f49",
+            "pp_id": 297,
+            "cvat_shape_id": 245247
+          },
+          {
+            "frame": "s05f39",
+            "pp_id": 853,
+            "cvat_shape_id": 245333
+          }
+        ],
+        "round2_geometry": [
+          {
+            "frame": "s01f59",
+            "pp_id": 515,
+            "cvat_shape_id": 245186
+          },
+          {
+            "frame": "s03f21",
+            "pp_id": 247,
+            "cvat_shape_id": 245200
+          }
+        ],
+        "supplemental_changes": "corrections_supplement.csv"
       },
-      "evidence": "Cảnh báo script: L-XY, L-Z. Chưa xác nhận lỗi cả lô bằng quan sát; xem script_note.md và batch_report_sau_sua.json. Type là giả thuyết ưu tiên, không phải đáp án đã xác minh.",
+      "evidence": "Bản cuối 193 box; mẫu theo dõi {'OK': 5, 'UNRESOLVED': 4}. Xem verification.json và rework_report.md.",
       "verdict": "Hold",
       "root_cause": "quy trình",
-      "root_cause_note": "Hold vì chưa đủ kiểm định; chưa xác định nguyên nhân gốc của sai lệch hình học.",
+      "root_cause_note": "Chưa đủ bằng chứng chốt các mẫu che khuất/điểm thưa hoặc quy ước lớp; không tính dòng chưa chốt là OK.",
       "opened": 1,
       "final_file": "lo1_fixed.json",
-      "review_status": "pending_visual_confirmation_and_qc"
+      "review_status": "confirmed_defects_corrected_remaining_uncertainty",
+      "qc_coded": 5
     },
     "lo2": {
       "flag": false,
       "type": "L-NONE",
-      "scope": "",
-      "fix": {},
-      "evidence": "Cảnh báo script: không. Chưa xác nhận lỗi cả lô bằng quan sát; xem script_note.md và batch_report_sau_sua.json. Type là giả thuyết ưu tiên, không phải đáp án đã xác minh.",
+      "scope": "Chưa có bằng chứng lỗi cả lô; vẫn còn lỗi lẻ hoặc mẫu chưa rõ",
+      "fix": {
+        "removed_pp_id": [
+          ""
+        ],
+        "round2_removed": [],
+        "round2_geometry": [],
+        "supplemental_changes": "corrections_supplement.csv"
+      },
+      "evidence": "Bản cuối 143 box; mẫu theo dõi {'OK': 8, 'UNRESOLVED': 5, 'E3': 1}. Xem verification.json và rework_report.md.",
       "verdict": "Hold",
       "root_cause": "quy trình",
-      "root_cause_note": "Hold vì chưa đủ kiểm định; chưa xác định nguyên nhân gốc của sai lệch hình học.",
+      "root_cause_note": "Chưa đủ bằng chứng chốt các mẫu che khuất/điểm thưa hoặc quy ước lớp; không tính dòng chưa chốt là OK.",
       "opened": 0,
-      "final_file": "",
-      "review_status": "pending_visual_confirmation_and_qc"
+      "final_file": "lo2_fixed.json",
+      "review_status": "confirmed_defects_corrected_remaining_uncertainty",
+      "qc_coded": 9
     },
     "lo3": {
-      "flag": true,
-      "type": "L-Z",
-      "scope": "cần xác minh phạm vi class",
-      "fix": {},
-      "evidence": "Cảnh báo script: L-Z. Chưa xác nhận lỗi cả lô bằng quan sát; xem script_note.md và batch_report_sau_sua.json. Type là giả thuyết ưu tiên, không phải đáp án đã xác minh.",
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "Chưa có bằng chứng lỗi cả lô; vẫn còn lỗi lẻ hoặc mẫu chưa rõ",
+      "fix": {
+        "removed_pp_id": [
+          "809",
+          "19",
+          "459",
+          "184"
+        ],
+        "round2_removed": [
+          {
+            "frame": "s03f45",
+            "pp_id": 874,
+            "cvat_shape_id": 245554
+          },
+          {
+            "frame": "s03f45",
+            "pp_id": 482,
+            "cvat_shape_id": 245557
+          },
+          {
+            "frame": "s04f59",
+            "pp_id": 552,
+            "cvat_shape_id": 245585
+          }
+        ],
+        "round2_geometry": [],
+        "supplemental_changes": "corrections_supplement.csv"
+      },
+      "evidence": "Bản cuối 167 box; mẫu theo dõi {'OK': 7, 'UNRESOLVED': 3}. Xem verification.json và rework_report.md.",
       "verdict": "Hold",
       "root_cause": "quy trình",
-      "root_cause_note": "Hold vì chưa đủ kiểm định; chưa xác định nguyên nhân gốc của sai lệch hình học.",
+      "root_cause_note": "Chưa đủ bằng chứng chốt các mẫu che khuất/điểm thưa hoặc quy ước lớp; không tính dòng chưa chốt là OK.",
       "opened": 0,
-      "final_file": "",
-      "review_status": "pending_visual_confirmation_and_qc"
+      "final_file": "lo3_fixed.json",
+      "review_status": "confirmed_defects_corrected_remaining_uncertainty",
+      "qc_coded": 7
     },
     "lo4": {
       "flag": true,
       "type": "L-SIZE",
-      "scope": "Car",
-      "fix": {},
-      "evidence": "Cảnh báo script: L-SIZE, L-Z. Chưa xác nhận lỗi cả lô bằng quan sát; xem script_note.md và batch_report_sau_sua.json. Type là giả thuyết ưu tiên, không phải đáp án đã xác minh.",
+      "scope": "Car; đã tăng kích thước và giữ đáy",
+      "fix": {
+        "class": "Car",
+        "scale_l": 1.1764705882352942,
+        "scale_w": 1.1764705882352942,
+        "scale_h": 1.1764705882352942,
+        "keep_base": true,
+        "removed_pp_id": [
+          "505",
+          "895"
+        ],
+        "round2_removed": [
+          {
+            "frame": "s03f52",
+            "pp_id": 677,
+            "cvat_shape_id": 245764
+          },
+          {
+            "frame": "s04f07",
+            "pp_id": 554,
+            "cvat_shape_id": 245796
+          }
+        ],
+        "round2_geometry": [],
+        "supplemental_changes": "corrections_supplement.csv"
+      },
+      "evidence": "Bản cuối 156 box; mẫu theo dõi {'OK': 5, 'UNRESOLVED': 6}. Xem verification.json và rework_report.md.",
       "verdict": "Hold",
       "root_cause": "quy trình",
-      "root_cause_note": "Hold vì chưa đủ kiểm định; chưa xác định nguyên nhân gốc của sai lệch hình học.",
+      "root_cause_note": "Chưa đủ bằng chứng chốt các mẫu che khuất/điểm thưa hoặc quy ước lớp; không tính dòng chưa chốt là OK.",
       "opened": 0,
-      "final_file": "",
-      "review_status": "pending_visual_confirmation_and_qc"
+      "final_file": "lo4_fixed.json",
+      "review_status": "confirmed_defects_corrected_remaining_uncertainty",
+      "qc_coded": 5
     },
     "lo5": {
       "flag": true,
       "type": "L-SIZE",
       "scope": "cần xác minh phạm vi class",
-      "fix": {},
-      "evidence": "Cảnh báo script: L-SIZE. Chưa xác nhận lỗi cả lô bằng quan sát; xem script_note.md và batch_report_sau_sua.json. Type là giả thuyết ưu tiên, không phải đáp án đã xác minh.",
+      "fix": {
+        "removed_pp_id": [
+          "531",
+          "270",
+          "351",
+          "290",
+          "885"
+        ],
+        "round2_removed": [
+          {
+            "frame": "s01f18",
+            "pp_id": 602,
+            "cvat_shape_id": 245855
+          },
+          {
+            "frame": "s01f40",
+            "pp_id": 491,
+            "cvat_shape_id": 245886
+          },
+          {
+            "frame": "s05f19",
+            "pp_id": 902,
+            "cvat_shape_id": 245995
+          },
+          {
+            "frame": "s05f19",
+            "pp_id": 269,
+            "cvat_shape_id": 245997
+          }
+        ],
+        "round2_geometry": [
+          {
+            "frame": "s01f40",
+            "pp_id": 635,
+            "cvat_shape_id": 245903
+          }
+        ],
+        "supplemental_changes": "corrections_supplement.csv"
+      },
+      "evidence": "Bản cuối 155 box; mẫu theo dõi {'UNRESOLVED': 3, 'OK': 5}. Xem verification.json và rework_report.md.",
       "verdict": "Hold",
       "root_cause": "quy trình",
-      "root_cause_note": "Hold vì chưa đủ kiểm định; chưa xác định nguyên nhân gốc của sai lệch hình học.",
+      "root_cause_note": "Chưa đủ bằng chứng chốt các mẫu che khuất/điểm thưa hoặc quy ước lớp; không tính dòng chưa chốt là OK.",
       "opened": 0,
-      "final_file": "",
-      "review_status": "pending_visual_confirmation_and_qc"
+      "final_file": "lo5_fixed.json",
+      "review_status": "confirmed_defects_corrected_remaining_uncertainty",
+      "qc_coded": 5
     },
     "lo6": {
       "flag": true,
       "type": "L-Z",
-      "scope": "cần xác minh phạm vi class",
-      "fix": {},
-      "evidence": "Cảnh báo script: L-SIZE, L-Z. Chưa xác nhận lỗi cả lô bằng quan sát; xem script_note.md và batch_report_sau_sua.json. Type là giả thuyết ưu tiên, không phải đáp án đã xác minh.",
+      "scope": "Hạ z toàn lô đã được đối chiếu",
+      "fix": {
+        "dz": -0.45,
+        "removed_pp_id": [
+          "115",
+          "790",
+          "221",
+          "864"
+        ],
+        "round2_removed": [
+          {
+            "frame": "s01f56",
+            "pp_id": 363,
+            "cvat_shape_id": 246069
+          },
+          {
+            "frame": "s02f34",
+            "pp_id": 234,
+            "cvat_shape_id": 246103
+          },
+          {
+            "frame": "s03f57",
+            "pp_id": 442,
+            "cvat_shape_id": 246142
+          }
+        ],
+        "round2_geometry": [
+          {
+            "frame": "s05f41",
+            "pp_id": 397,
+            "cvat_shape_id": 246192
+          }
+        ],
+        "supplemental_changes": "corrections_supplement.csv"
+      },
+      "evidence": "Bản cuối 172 box; mẫu theo dõi {'OK': 4, 'UNRESOLVED': 4}. Xem verification.json và rework_report.md.",
       "verdict": "Hold",
       "root_cause": "quy trình",
-      "root_cause_note": "Hold vì chưa đủ kiểm định; chưa xác định nguyên nhân gốc của sai lệch hình học.",
+      "root_cause_note": "Chưa đủ bằng chứng chốt các mẫu che khuất/điểm thưa hoặc quy ước lớp; không tính dòng chưa chốt là OK.",
       "opened": 0,
-      "final_file": "",
-      "review_status": "pending_visual_confirmation_and_qc"
+      "final_file": "lo6_fixed.json",
+      "review_status": "confirmed_defects_corrected_remaining_uncertainty",
+      "qc_coded": 4
     }
-  }
+  },
+  "reviewer": "Codex-AI",
+  "final_box_count": 986
 }

@@ -1,68 +1,34 @@
-# Báo cáo nhóm · Day 25 · LuongVanQuyen-2A202603226
+# Báo cáo nhóm — Day 25: Batch Audit
 
-Lớp L23. Phân công và luân chuyển: [TEAM.md](../../TEAM.md).
+Nhóm LuongVanQuyen-2A202603226, lớp L23 gồm Nguyễn Thảo Linh, Phạm Việt Hoàng, Phạm Anh Tuấn và Lương Văn Quyến. Mục tiêu của nhóm là tìm đúng phạm vi lỗi, sửa nhãn có căn cứ và kiểm tra lại bản cuối trước khi đưa ra quyết định.
 
-Đây là bản tổng hợp số liệu tự động. Cờ script là dấu hiệu cần kiểm tra, chưa phải lỗi được xác nhận. Chưa có đủ quan sát CVAT, QC và đối chiếu Day 24 để khóa/nộp bài. Không ghi nhận thay cho thành viên những việc chưa được xác nhận.
+## Phân công và dữ liệu
 
-## Kết quả đã có
+Linh phụ trách kế hoạch và luật quyết định; Hoàng phụ trách script và số liệu trước/sau; Tuấn phụ trách nhật ký sửa và phiếu lỗi; Quyến phụ trách QC và tổng hợp. Phân công các vòng được giữ trong [TEAM.md](../../TEAM.md). Trên CVAT có một task 86, sáu job: Hoàng nhận lo1–lo2, Tuấn lo3–lo4, Quyến lo5, Linh lo6. Tuấn dùng tài khoản tuankkffdnc@gmail.com; các tài khoản thành viên còn lại có quyền maintainer trong tổ chức lbx.
 
-Kế hoạch đã commit và push trước phân tích ở `4c2b0d5`. Đã đo đủ 6 lô, 1059 box trong 50 m ở bản hiện tại; 1232 cờ trên 905 box. Có 1 lượt mở đã được xác nhận trong nhật ký, còn 39 lượt theo nhật ký; các lượt khác nếu có cần bổ sung. Đã rút 60 box QC nhưng mới có 0 dòng chấm.
+Dữ liệu gồm 6 lô, 36 frame LiDAR và 252 ảnh camera. Nhóm dùng camera, đám mây điểm và kết quả TransFusion-L + VoxelNeXt trong seg để đối chiếu. Kết quả model là nguồn tham khảo; điểm confidence cao không thay thế việc xác minh vật thể.
 
-| Lô | Cảnh báo script | Kết luận trực quan | Quyết định tạm |
-|---|---|---|---|
-| lo1 | L-XY, L-Z | Chưa xác minh lỗi cả lô | Hold |
-| lo2 | L-NONE | Chưa xác minh lỗi cả lô | Hold |
-| lo3 | L-Z | Chưa xác minh lỗi cả lô | Hold |
-| lo4 | L-SIZE, L-Z | Chưa xác minh lỗi cả lô | Hold |
-| lo5 | L-SIZE | Chưa xác minh lỗi cả lô | Hold |
-| lo6 | L-SIZE, L-Z | Chưa xác minh lỗi cả lô | Hold |
+## Cách sửa và kết quả
 
-| Lô | Class | n ≤50 m | Dài | Rộng | Cao | Đáy | Đáy − đất | n đất | Lệch tâm XY |
-|---|---|---|---|---|---|---|---|---|---|
-| lo1 | Car | 140 | 4.045 | 1.730 | 1.488 | -1.622 | 0.068 | 130 | 0.207 |
-| lo1 | Cyclist | 69 | 1.890 | 0.695 | 1.753 | -1.183 | 0.209 | 67 | 0.284 |
-| lo1 | Pedestrian | 9 | 0.879 | 0.815 | 1.724 | -1.140 | 0.125 | 9 | 0.371 |
-| lo2 | Car | 61 | 4.386 | 1.827 | 1.559 | -1.753 | 0.079 | 55 | 0.465 |
-| lo2 | Truck | 8 | 4.811 | 1.929 | 1.957 | -1.665 | -0.080 | 6 | 0.233 |
-| lo2 | Bus | 2 | 9.356 | 2.934 | 3.039 | -1.399 | 0.133 | 2 | 1.001 |
-| lo2 | Cyclist | 30 | 1.947 | 0.783 | 1.476 | -1.442 | 0.116 | 28 | 0.079 |
-| lo2 | Pedestrian | 13 | 0.720 | 0.703 | 1.665 | -1.407 | 0.169 | 13 | 0.004 |
-| lo3 | Car | 138 | 4.019 | 1.737 | 1.495 | -1.719 | 0.049 | 130 | 0.064 |
-| lo3 | Cyclist | 38 | 1.888 | 0.710 | 1.741 | -1.546 | 0.065 | 37 | 0.014 |
-| lo3 | Pedestrian | 7 | 0.879 | 0.780 | 1.783 | -1.730 | 0.005 | 7 | 0.011 |
-| lo4 | Car | 135 | 3.540 | 1.486 | 1.274 | -1.699 | 0.091 | 128 | 0.110 |
-| lo4 | Cyclist | 30 | 1.901 | 0.684 | 1.769 | -1.139 | 0.213 | 30 | 0.035 |
-| lo4 | Pedestrian | 5 | 0.841 | 0.757 | 1.743 | -1.567 | 0.019 | 5 | 0.047 |
-| lo5 | Car | 123 | 4.116 | 1.741 | 1.504 | -1.620 | 0.143 | 114 | 0.044 |
-| lo5 | Cyclist | 49 | 1.886 | 0.698 | 1.761 | -1.583 | 0.026 | 49 | 0.021 |
-| lo5 | Pedestrian | 10 | 0.982 | 0.717 | 1.758 | -1.333 | 0.494 | 10 | 0.007 |
-| lo6 | Car | 128 | 3.992 | 1.721 | 1.496 | -1.230 | 0.518 | 117 | 0.315 |
-| lo6 | Cyclist | 59 | 1.865 | 0.665 | 1.749 | -0.890 | 0.555 | 56 | 0.013 |
-| lo6 | Pedestrian | 5 | 0.953 | 0.772 | 1.708 | -0.852 | 0.873 | 5 | 0.038 |
+Ba phép sửa theo phạm vi đã áp dụng là dịch XY của lo1, khôi phục kích thước Car ở lo4 và hạ z của lo6. Sau đó tiếp tục kiểm tra từng box, chỉnh riêng bốn box có đủ căn cứ, sửa một SUV BMW từ Truck sang Car, xóa các box sai vật thể và ego ngoài phạm vi. Mỗi lượt đều lưu bản sao trước sửa và đọc lại CVAT sau khi cập nhật.
 
-## Phép sửa và thử nghiệm
+Bản đầu có 1.092 box, bản cuối còn **986 box**; tổng cộng 106 box bị loại. Đợt làm tiếp từ bản 1.055 box đã xóa 69 box và sửa một nhãn lớp. Số cuối theo lô là lo1: 193, lo2: 143, lo3: 167, lo4: 156, lo5: 155, lo6: 172. Sáu tệp nhãn và CVAT khớp hình học, lớp, cảnh báo và occlusion.
 
-Bản cuối lo1 đã bỏ xe ego s01f29/p18, pp_id 960 theo xác nhận P4. Công cụ sửa lô được dùng nguyên bản; không cần nộp src/fix_lot.py. Hai phép sửa số học lo4/Car và lo6 chỉ nằm trong local/trials; số liệu tốt lên không thay cho xác minh trực quan hoặc đo công sửa với nhãn chuẩn.
+Trong mẫu theo dõi 60 box, có 34 OK, 25 chưa đủ căn cứ chốt và một trường hợp E3 về minibus. Chỉ 35 dòng đã chốt mã, nên chưa đạt yêu cầu 60 dòng QC hoàn chỉnh. Nhóm giữ Hold cho sáu lô. Việc sửa được nhiều box không có nghĩa toàn bộ nhãn đã đạt chất lượng.
 
-## Bằng chứng
+## Một số điều rút ra
 
-- [Kế hoạch](../../ket-qua/audit_plan.md)
-- [Ghi chú script](../../ket-qua/script_note.md)
-- [Báo cáo lỗi model](../../ket-qua/model_defect_report.md)
-- [Quyết định tạm](../../ket-qua/decision.md)
-- [Nhật ký mở box](../../ket-qua/audit_log.csv) và [nhật ký sửa](../../ket-qua/fix_log.csv)
-- [Slide dự thảo 5 trang](../../ket-qua/present.pdf)
+Kết quả đối chiếu model cải thiện sau các phép sửa: IoU 3D trung vị lo1 từ 0,502 lên 0,652, lo4 từ 0,421 lên 0,676, lo6 từ 0,513 lên 0,649. Đây là chỉ số với model, không phải độ chính xác với nhãn chuẩn. Khi chấm lại bản cuối, 47/60 mẫu ghép được cùng lớp; các gợi ý E1–E7 vẫn cần kiểm tra thực tế.
 
-## Ghi nhận quan sát thực tế
+Minibus dài khoảng 6,35 m là ví dụ cần đọc cả hình ảnh lẫn quy tắc. Kéo box lên khoảng 11,2 m theo model sẽ bao xe phía trước. Nhóm giữ kích thước quan sát được và ghi rõ vấn đề quy ước thay vì sửa để vượt kiểm tra tự động. Tương tự, box bị xe gần che khuất không thể kết luận lệch XY chỉ bằng một ảnh chiếu.
 
-Chạy `python scripts/review_boxes.py audit --open` để mở từng frame CVAT trong hàng đợi, nhập mã vai của người thực sự xem và lưu nhận xét. Có thể giới hạn `--lot lo1` và dừng bằng q. Danh sách local/audit_queue_v2.csv chỉ là chọn mẫu, không phải lượt đã mở.
+Sau khi xóa box, số p có thể thay đổi. Nhóm giữ danh tính hình học của mẫu còn lại, bù mẫu có seed và cập nhật hash. Mẫu này phục vụ theo dõi sau sửa, không được dùng làm ước lượng chất lượng ngẫu nhiên nguyên trạng. Lượt sửa bổ sung cũng nằm ngoài ngân sách 40 lượt T4 ban đầu.
 
-Sau vòng sửa, xuất lại nhãn cuối nếu có thay đổi trong CVAT, chạy báo cáo và rút mẫu QC trên bản mới. Với bản hiện tại, `python scripts/review_boxes.py qc --open` cho nhập nhận xét QC. Script chặn hash cũ và không tự điền OK. Sau khi điền thật, tổng hợp bằng qc_sample.py summary.
+## Hồ sơ bàn giao
 
-## Chưa hoàn thành
+- [Kết quả sửa và giới hạn](../../ket-qua/rework_report.md), [nhật ký bổ sung](../../ket-qua/corrections_supplement.md).
+- [QC hiện tại](../../ket-qua/qc.csv), [quyết định](../../ket-qua/decision.md), [kiểm chứng đồng bộ](../../ket-qua/verification.md).
+- [Slide trình bày](../../ket-qua/present.pdf).
+- Báo cáo cá nhân: [Linh](2A202603253_NguyenThaoLinh.md), [Hoàng](2A202603254_PhamVietHoang.md), [Tuấn](2A202603232_PhamAnhTuan.md), [Quyến](2A202603226_LuongVanQuyen.md).
 
-T1 thiếu đầu vào Day 24; T4 chưa có đủ lượt xác nhận/xác minh; T6 chưa chấm QC; T7–T8 chưa có đáp án và phản biện. Báo cáo cá nhân được chuẩn bị theo phân công, từng người cần bổ sung trải nghiệm và xác nhận phần việc. Không đặt tag lock-d25 hoặc submit-d25 khi các phần này chưa hoàn thành.
-
-## Tự soát kỹ thuật
-
-Script đã được kiểm tra với dữ liệu tổng hợp. Chạy lại `python -m pytest -q` sau khi chỉnh sửa; kết quả được ghi vào nhật ký tiến độ local. Bộ kiểm tra MSSV được sửa để nhận đúng MSSV có chữ như 2A202603226 và vẫn kiểm tra đủ báo cáo theo danh sách thành viên. Không đổi yêu cầu số box QC hoặc tự điền nhận xét.
+Ghi chú phương pháp: thao tác QC, sửa dữ liệu và soạn báo cáo có Codex hỗ trợ theo yêu cầu của nhóm. Các báo cáo cá nhân là bản dự thảo theo vai trò, không phải xác nhận mỗi người đã trực tiếp thực hiện mọi thao tác ghi trong hồ sơ. Chưa có biên bản T7–T8 và số đo thời gian Day 24; không tự bổ sung thành tích hoặc kết quả phản biện chưa có.

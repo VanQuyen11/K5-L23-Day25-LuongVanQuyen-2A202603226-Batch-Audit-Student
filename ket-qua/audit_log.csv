@@ -1,2 +1,23 @@
-lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+﻿lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
 lo1,s01f29,p18,Car,2,P4,Y,,,box,Y,pp_id=960; P4 xác nhận trực tiếp trong trao đổi ngày 2026-12-11 rằng đã mở và xóa xe ego vì không cần label; đây là box thừa ngoài phạm vi chứ không phải kết luận lỗi cả lô; thời điểm mở cụ thể chưa được cung cấp
+lo4,s02f06,p12,Car,calibration,Codex-AI,Y,,,box,N,Kiểm tra phép chiếu camera offline; không phải lượt mở UI CVAT; chưa dùng làm kết luận QC.
+lo4,s02f06,p14,Car,calibration,Codex-AI,Y,,,box,N,Kiểm tra phép chiếu camera offline; không phải lượt mở UI CVAT; chưa dùng làm kết luận QC.
+lo4,s02f06,p21,Car,calibration,Codex-AI,Y,,,box,N,Kiểm tra phép chiếu camera offline; không phải lượt mở UI CVAT; chưa dùng làm kết luận QC.
+lo4,s02f06,p24,Car,calibration,Codex-AI,Y,,,box,N,Kiểm tra phép chiếu camera offline; không phải lượt mở UI CVAT; chưa dùng làm kết luận QC.
+lo4,s02f06,p25,Car,calibration,Codex-AI,Y,,,box,N,Kiểm tra phép chiếu camera offline; không phải lượt mở UI CVAT; chưa dùng làm kết luận QC.
+lo4,s02f06,p27,Car,calibration,Codex-AI,Y,,,box,N,Kiểm tra phép chiếu camera offline; không phải lượt mở UI CVAT; chưa dùng làm kết luận QC.
+lo1,s01f59,p21,Car,2,Codex-AI,Y,,,lot,Y,"pp_id=447; xem ảnh trước/sau chồng màu camera và LiDAR offline; file local/rework/diagnostic/01_lo1_s01f59_p21.jpg; reviewer thực tế là AI, không thay P1-P4."
+lo1,s01f29,p32,Car,2,Codex-AI,Y,,,lot,Y,"pp_id=978; xem ảnh trước/sau chồng màu camera và LiDAR offline; file local/rework/diagnostic/02_lo1_s01f29_p32.jpg; reviewer thực tế là AI, không thay P1-P4."
+lo1,s04f15,p1,Car,2,Codex-AI,Y,,,lot,Y,"pp_id=64; xem ảnh trước/sau chồng màu camera và LiDAR offline; file local/rework/diagnostic/03_lo1_s04f15_p1.jpg; reviewer thực tế là AI, không thay P1-P4."
+lo1,s05f39,p34,Car,3,Codex-AI,Y,,,lot,Y,"pp_id=441; xem ảnh trước/sau chồng màu camera và LiDAR offline; file local/rework/diagnostic/04_lo1_s05f39_p34.jpg; reviewer thực tế là AI, không thay P1-P4."
+lo1,s03f49,p2,Car,3,Codex-AI,Y,,,lot,Y,"pp_id=498; xem ảnh trước/sau chồng màu camera và LiDAR offline; file local/rework/diagnostic/05_lo1_s03f49_p2.jpg; reviewer thực tế là AI, không thay P1-P4."
+lo4,s04f07,p6,Car,2,Codex-AI,Y,,,class,Y,"pp_id=156; xem ảnh trước/sau chồng màu camera và LiDAR offline; file local/rework/diagnostic/06_lo4_s04f07_p6.jpg; reviewer thực tế là AI, không thay P1-P4."
+lo4,s05f09,p5,Car,2,Codex-AI,Y,,,class,Y,"pp_id=419; xem ảnh trước/sau chồng màu camera và LiDAR offline; file local/rework/diagnostic/07_lo4_s05f09_p5.jpg; reviewer thực tế là AI, không thay P1-P4."
+lo4,s04f27,p7,Car,2,Codex-AI,Y,,,class,Y,"pp_id=405; xem ảnh trước/sau chồng màu camera và LiDAR offline; file local/rework/diagnostic/08_lo4_s04f27_p7.jpg; reviewer thực tế là AI, không thay P1-P4."
+lo4,s03f52,p31,Car,3,Codex-AI,Y,,,class,Y,"pp_id=638; xem ảnh trước/sau chồng màu camera và LiDAR offline; file local/rework/diagnostic/09_lo4_s03f52_p31.jpg; reviewer thực tế là AI, không thay P1-P4."
+lo4,s02f27,p9,Car,3,Codex-AI,Y,,,class,Y,"pp_id=324; xem ảnh trước/sau chồng màu camera và LiDAR offline; file local/rework/diagnostic/10_lo4_s02f27_p9.jpg; reviewer thực tế là AI, không thay P1-P4."
+lo6,s05f41,p1,Car,2,Codex-AI,Y,,,lot,Y,"pp_id=876; xem ảnh trước/sau chồng màu camera và LiDAR offline; file local/rework/diagnostic/11_lo6_s05f41_p1.jpg; reviewer thực tế là AI, không thay P1-P4."
+lo6,s04f47,p8,Car,2,Codex-AI,Y,,,lot,Y,"pp_id=558; xem ảnh trước/sau chồng màu camera và LiDAR offline; file local/rework/diagnostic/12_lo6_s04f47_p8.jpg; reviewer thực tế là AI, không thay P1-P4."
+lo6,s01f43,p19,Car,2,Codex-AI,Y,,,lot,Y,"pp_id=996; xem ảnh trước/sau chồng màu camera và LiDAR offline; file local/rework/diagnostic/13_lo6_s01f43_p19.jpg; reviewer thực tế là AI, không thay P1-P4."
+lo6,s01f56,p7,Car,3,Codex-AI,Y,,,lot,Y,"pp_id=852; xem ảnh trước/sau chồng màu camera và LiDAR offline; file local/rework/diagnostic/14_lo6_s01f56_p7.jpg; reviewer thực tế là AI, không thay P1-P4."
+lo6,s03f57,p12,Car,3,Codex-AI,Y,,,lot,Y,"pp_id=47; xem ảnh trước/sau chồng màu camera và LiDAR offline; file local/rework/diagnostic/15_lo6_s03f57_p12.jpg; reviewer thực tế là AI, không thay P1-P4."

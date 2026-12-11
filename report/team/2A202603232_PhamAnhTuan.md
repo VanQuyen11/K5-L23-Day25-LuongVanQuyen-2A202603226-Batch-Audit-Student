@@ -1,27 +1,21 @@
-# Báo cáo cá nhân · Phạm Anh Tuấn
+# Báo cáo cá nhân — Phạm Anh Tuấn
 
-- MSSV: 2A202603232
-- Mã vai: P3
-- Nhóm: LuongVanQuyen-2A202603226
-- Phân công: Nhật ký, ngân sách và ticket
+MSSV: 2A202603232 · Vai trò P3 · Tài khoản CVAT: tuankkffdnc@gmail.com
 
-Đây là bản chuẩn bị theo phân công. Thành viên cần tự xác nhận phần việc thực tế và điền trải nghiệm; không coi các nhiệm vụ được giao là đã hoàn thành.
+Em phụ trách nhật ký sửa, theo dõi phạm vi kiểm tra và các phiếu lỗi. Theo phân công, em đọc lo5, phụ trách lo3–lo4 ở vòng sửa và xác minh lo1–lo2 ở vòng cuối. Phần em trình bày là cách giữ bằng chứng để mỗi thay đổi đều có thể tra lại.
 
-| Phần | Lô/phần được giao | Kết quả thực tế |
-|---|---|---|
-| T1 | Frame Day 24 chưa có | Chưa thực hiện |
-| Vòng 1 | lo5 | Chưa có ghi nhận cá nhân |
-| Vòng 2 | lo3, lo4 | Chưa có ghi nhận cá nhân |
-| Vòng 3 | lo1, lo2 | Chưa có ghi nhận cá nhân |
+Trong lần xem lại, nhiều box có kích thước giống xe nhưng lại phủ bụi cây, cột hoặc một nhóm xe đạp. Những box đó đã được loại khỏi dữ liệu sau khi đối chiếu camera và cấu trúc điểm. Các box ego ngoài phạm vi cũng được xóa. Nhóm lưu bản sao trước sửa và ghi shape ID trên CVAT, vì số p trong một frame sẽ thay đổi sau khi xóa.
 
-## Quan sát cần tự điền
+Từ bộ ban đầu 1.092 box, bản cuối còn 986 box, tức đã loại 106 box. Riêng đợt làm tiếp từ bản 1.055 box đã xóa 69 box và sửa một nhãn Truck thành Car. Nhật ký bổ sung có 70 thay đổi tương ứng, gồm lý do và đường dẫn bằng chứng. Những con số này mô tả thao tác đã thực hiện, không phải số lỗi còn tồn tại trong toàn bộ dữ liệu.
 
-- Một cảnh báo script tôi cho là nhầm: chưa xác nhận trực quan.
-- Một box tôi định giữ nhưng sau xem phải sửa: chưa cung cấp quan sát.
-- Điều tôi đổi hoặc còn phân vân sau đối chiếu T7: chưa có đáp án Coach.
+Một điểm em thay đổi trong cách nhìn là không nên giữ box chỉ vì model cũng dự đoán gần đó. Có trường hợp model và nhãn đều phủ vật thể nền. Ngược lại, với xe bị che khuất, không tìm được dự đoán tương ứng cũng chưa đủ để xóa. Các phiếu lỗi vì vậy cần mô tả bối cảnh, điều kiện tái hiện và kết quả mong đợi, tránh chỉ ghi “model sai”.
 
-## Exit ticket — phần kiến thức chuẩn bị
+Em cũng tách lượt sửa bổ sung khỏi nhật ký 40 lượt T4 ban đầu. Nếu gộp tất cả mà vẫn ghi tuân thủ ngân sách thì báo cáo không phản ánh đúng quá trình. Bài học của em là một nhật ký rõ ràng phải cho biết đã sửa gì, dựa vào đâu và có thể khôi phục từ bản nào.
 
-1. Lỗi cả lô lặp có hệ thống trên nhiều box của một class, khác lỗi riêng một box. Dấu hiệu có thể kiểm lại: lo4/Car, n=135, trung vị kích thước 3.540 × 1.486 × 1.274 m, tỷ lệ trong Bảng 4.3=0.0%. Đây là ứng viên L-SIZE từ script; chưa được xác nhận bằng quan sát.
-2. Giữ phép sửa khi chỉ số mục tiêu tốt lên, các chỉ số khác không xấu đi và ít nhất hai box khác xác nhận hình học đúng. Hoàn tác nếu làm tệ hơn. Chưa có số trước/sau từ trải nghiệm sửa cả lô của cá nhân; cần tự bổ sung sau vòng 3, không dùng số thử nghiệm số học làm bằng chứng đã soi.
-3. Nếu chỉ còn 7 box đủ QC: xem hết, chọn Hold, ghi qc_shortfall trong diagnosis.json và số thực tế trong decision.md; giữ Hold đến lúc nộp.
+## Exit ticket
+
+1. L-Z của lo6 là sai lệch cao độ theo phạm vi lô; phép sửa đã dùng dz = −0,45 m. Một box ego hoặc box cây sai lớp là lỗi riêng, không chứng minh cả lô bị lệch z.
+2. Lo6 có IoU 3D trung vị đối chiếu model từ 0,513 lên 0,649 trên 50 cặp. Cần kiểm tra thêm đáy box với điểm mặt đường trên box khác và giữ bản sao trước sửa để có thể hoàn tác. Không dùng model làm nhãn chuẩn tuyệt đối.
+3. Nếu còn 7 box đủ điều kiện, kiểm tra cả 7 rồi giữ Hold. Ghi qc_shortfall trong diagnosis.json và số mẫu thực tế trong decision.md; không điền thêm dòng giả.
+
+Nguồn: [hồ sơ sửa](../../ket-qua/rework_report.md), [QC](../../ket-qua/qc.csv), [quyết định](../../ket-qua/decision.md). Ghi chú công cụ và phạm vi báo cáo ở [báo cáo nhóm](group_report.md).

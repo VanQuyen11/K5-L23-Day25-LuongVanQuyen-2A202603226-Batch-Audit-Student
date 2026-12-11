@@ -1,12 +1,9 @@
-# TK-1 · Box xe ego ngoài phạm vi gán nhãn
+# TK-1 · Box sai vật thể và ego ngoài phạm vi
 
-- **Mã:** TK-1
-- **Batch:** lo1
-- **Mức:** chưa chốt; cần reviewer đánh giá
-- **Trạng thái:** mở, chưa có ý kiến Coach
-- **Kiểu:** box thừa do phạm vi gán nhãn; có vật thật là xe ego, chưa ép vào mã E6 vốn mô tả box ma
-- **Hiện tượng và tác động:** 1 box Car trong tổng 220 box gốc; sau bỏ còn 219 box toàn lô
-- **Bằng chứng:** P4 xác nhận trong trao đổi ngày 2026-12-11: xe ego không cần label. Đối chiếu annotation task 41/job 51 thấy thiếu đúng box này; các box khác có cùng hình học.
-- **Ví dụ:** s01f29 / p18 trong JSON gốc / pp_id 960
-- **Đề nghị:** Làm rõ vùng loại trừ và chính sách gán nhãn xe ego trong tiền xử lý; kiểm lại theo phạm vi dự án.
-- **Đã làm:** Đã bỏ đúng pp_id 960 trong lo1_fixed.json; chưa xác minh trực quan 2 box khác.
+Trạng thái: đã sửa các trường hợp xác minh được; cần kiểm định thêm toàn bộ dữ liệu. Không coi việc đóng sửa cục bộ là đạt QC toàn lô.
+
+Camera và LiDAR cho thấy nhiều Car/Cyclist phủ cây, cột, bụi, hàng rào hoặc nhóm xe đạp. Một số box nằm trên xe ego. Sau các lượt sửa, tổng cộng 106 box đã bị loại khỏi 1.092 box ban đầu. Danh sách bổ sung từ bản 1.055 box gồm 69 lần xóa, có shape ID và bản sao trong corrections_supplement.csv.
+
+Cách tái hiện: chọn một dòng xóa trong nhật ký, mở bản sao theo lot/frame/pp_id và ảnh bằng chứng tương ứng; đối chiếu vật thể với lớp và cấu trúc điểm. Không dùng riêng điều kiện model không phát hiện để kết luận E6. Phân biệt ego bị loại theo phạm vi với box ma không có vật thể.
+
+Kết quả mong đợi: không tạo Car/Cyclist trên vật thể nền hoặc phần thân xe khác; giữ được đối tượng thật bị che. Bản hiện tại 986 box đã khớp với CVAT task 86. Xem rework_report.md và verification.json.

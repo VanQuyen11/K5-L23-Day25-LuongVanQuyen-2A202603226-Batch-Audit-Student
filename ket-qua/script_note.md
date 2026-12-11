@@ -1,3 +1,9 @@
+> Cập nhật cuối: bản hiện tại 986 box; xem [rework_report.md](rework_report.md) và [verification.json](verification.md). Các số 1.071/1.055 và nhận xét QC lần trước bên dưới là lịch sử, đã được thay thế cho trạng thái hiện tại.
+
+> Cập nhật lần 2 (12/12/2026): bản hiện tại 1.055 box; QC 60 mẫu gồm 27 có mã lỗi, 16 OK, 17 chưa chốt. Số liệu và thay đổi hiện hành ở [rework_report.md](rework_report.md). Các số liệu cũ bên dưới là lịch sử.
+
+> Cập nhật sau sửa: xem [rework_report.md](rework_report.md) và [decision.md](decision.md). Task 86 hiện còn 1.071 cuboid; QC mới đã xem 60 mẫu. Các số liệu và mô tả chưa sửa ở phần dưới là lịch sử trước đợt sửa này. Tuấn dùng tuankkffdnc@gmail.com.
+
 # Ghi chú script · Nhóm LuongVanQuyen-2A202603226
 
 Đây là bản tổng hợp số liệu tự động. Cờ script là dấu hiệu cần kiểm tra, chưa phải lỗi được xác nhận. Chưa có đủ quan sát CVAT, QC và đối chiếu Day 24 để khóa/nộp bài. Không ghi nhận thay cho thành viên những việc chưa được xác nhận.

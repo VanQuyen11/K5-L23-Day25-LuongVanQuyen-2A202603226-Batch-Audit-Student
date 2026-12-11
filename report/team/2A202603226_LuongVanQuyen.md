@@ -1,29 +1,21 @@
-# Báo cáo cá nhân · Lương Văn Quyến
+# Báo cáo cá nhân — Lương Văn Quyến
 
-- MSSV: 2A202603226
-- Mã vai: P4
-- Nhóm: LuongVanQuyen-2A202603226
-- Phân công: QC, quyết định và slide
+MSSV: 2A202603226 · Vai trò P4 · Nhóm LuongVanQuyen-2A202603226
 
-Đây là bản chuẩn bị theo phân công. Thành viên cần tự xác nhận phần việc thực tế và điền trải nghiệm; không coi các nhiệm vụ được giao là đã hoàn thành.
+Em phụ trách tổng hợp QC, quyết định và nội dung trình bày. Theo phân công, em đọc lo6 ở vòng đầu, phụ trách lo5 ở vòng sửa và xác minh lo3–lo4 ở vòng cuối. Phần em chú ý nhất là kết quả QC phải gắn với đúng bản nhãn đang dùng.
 
-| Phần | Lô/phần được giao | Kết quả thực tế |
-|---|---|---|
-| T1 | Frame Day 24 chưa có | Chưa thực hiện |
-| Vòng 1 | lo6 | Chưa có ghi nhận cá nhân |
-| Vòng 2 | lo5 | Chưa có ghi nhận cá nhân |
-| Vòng 3 | lo3, lo4 | Chưa có ghi nhận cá nhân |
+Sau mỗi lần xóa, chỉ số p trong frame có thể đổi. Nếu chép nguyên mã lỗi cũ sang tệp mới thì có thể gán nhận xét cho một box khác. Nhóm theo dõi các box còn lại bằng hình học, cập nhật hash của lô và bù mẫu bằng seed mã nhóm. Mẫu cuối có 60 box, ít nhất 8 box mỗi lô. Đây là mẫu theo dõi sau sửa, không phải một lần rút ngẫu nhiên mới để ước lượng chất lượng ban đầu.
 
-P4 đã xác nhận trực tiếp việc xóa box xe ego lo1/s01f29, pp_id 960 vì không cần label. Đã ghi trong audit_log.csv và tái tạo đúng thay đổi vào lo1_fixed.json.
+Kết quả hiện tại là 34 OK, 25 chưa đủ bằng chứng chốt và một trường hợp E3 liên quan minibus. Như vậy mới có 35 dòng chốt mã hợp lệ; chưa đạt yêu cầu 60 dòng QC hoàn chỉnh. Em giữ Hold cho sáu lô và trình bày rõ số này, dù các lỗi đã xác minh đều đã được sửa trực tiếp chứ không chỉ ghi chú.
 
-## Quan sát cần tự điền
+Bản cuối có 986 box. Việc đọc lại CVAT xác nhận hình học, lớp, cảnh báo và occlusion khớp với sáu tệp nhãn. Đây là kiểm tra cần thiết để báo cáo không dùng một phiên bản trong khi thành viên mở CVAT lại thấy phiên bản khác.
 
-- Một cảnh báo script tôi cho là nhầm: chưa xác nhận trực quan.
-- Một box tôi định giữ nhưng sau xem phải sửa: chưa cung cấp quan sát.
-- Điều tôi đổi hoặc còn phân vân sau đối chiếu T7: chưa có đáp án Coach.
+Điều em rút ra là QC cần phân biệt “đã xem”, “đã kết luận” và “đã sửa”. Một box có thể đã xem nhiều góc nhưng vẫn thiếu bằng chứng vì bị che. Với trường hợp như vậy, ghi chưa chốt chính xác hơn việc điền OK. Phần còn phân vân của em là quy ước minibus và các box bị che khuất; đó là lý do cụ thể để giữ Hold, không phải vì bỏ qua việc sửa.
 
-## Exit ticket — phần kiến thức chuẩn bị
+## Exit ticket
 
-1. Lỗi cả lô lặp có hệ thống trên nhiều box của một class, khác lỗi riêng một box. Dấu hiệu có thể kiểm lại: lo4/Car, n=135, trung vị kích thước 3.540 × 1.486 × 1.274 m, tỷ lệ trong Bảng 4.3=0.0%. Đây là ứng viên L-SIZE từ script; chưa được xác nhận bằng quan sát.
-2. Giữ phép sửa khi chỉ số mục tiêu tốt lên, các chỉ số khác không xấu đi và ít nhất hai box khác xác nhận hình học đúng. Hoàn tác nếu làm tệ hơn. Chưa có số trước/sau từ trải nghiệm sửa cả lô của cá nhân; cần tự bổ sung sau vòng 3, không dùng số thử nghiệm số học làm bằng chứng đã soi.
-3. Nếu chỉ còn 7 box đủ QC: xem hết, chọn Hold, ghi qc_shortfall trong diagnosis.json và số thực tế trong decision.md; giữ Hold đến lúc nộp.
+1. L-SIZE của lo4 lặp trên Car trong lô: 135 box thuộc phạm vi, trung vị kích thước trước sửa khoảng 3,540 × 1,486 × 1,274 m. Một box phủ cây là E6 riêng lẻ và không đủ chứng minh L-SIZE.
+2. Lo4 có IoU 3D trung vị với model từ 0,421 lên 0,676 trên 71 cặp. Giữ phép sửa khi biên thân xe và đáy box cũng phù hợp hơn, rồi xem box khác ngoài nhóm dùng xác nhận. Hoàn tác nếu tạo ra lệch mới dù chỉ số tổng tăng.
+3. Nếu lô chỉ còn 7 box đủ QC, xem hết 7 và giữ Hold; ghi qc_shortfall trong diagnosis.json, đồng thời nêu số mẫu thực tế và lý do trong decision.md.
+
+Nguồn: [hồ sơ sửa](../../ket-qua/rework_report.md), [QC](../../ket-qua/qc.csv), [quyết định](../../ket-qua/decision.md). Ghi chú công cụ và phạm vi báo cáo ở [báo cáo nhóm](group_report.md).

@@ -17,15 +17,13 @@ reports dz on its own and --iou-mode 3d exists.
 
 import argparse
 import csv
-import getpass
 import json
 import math
-import os
 from pathlib import Path
 import re
 import statistics
 
-from prelabel import FIELDS, area, clip, corners, read_snapshot, yaw_diff
+from prelabel import FIELDS, area, clip, corners, cvat_client, read_snapshot, yaw_diff
 
 FLIP = math.radians(150)  # |yaw error| above this is a heading flip, not a rotation error
 
@@ -263,10 +261,7 @@ def frame_step(frame_filter):
 
 
 def cmd_fetch_job(args):
-    from cvat_sdk import make_client
-
-    secret = os.environ.get("CVAT_PASSWORD") or getpass.getpass("Mật khẩu CVAT: ")
-    with make_client(args.host, credentials=(args.user, secret)) as client:
+    with cvat_client(args) as client:
         job = client.jobs.retrieve(args.job)
         task = client.tasks.retrieve(job.task_id)
         meta = task.get_meta()

@@ -101,6 +101,19 @@ class FinalSubmissionTest(unittest.TestCase):
         self.assertEqual(messages, [])
         self.assertIn("lo1", out.getvalue())
 
+    def test_alphanumeric_student_ids_match_reports_and_final_additions(self):
+        from labkit.git_gate import check_member_reports, FINAL_ADDITIONS, team_members
+
+        (self.root / "TEAM.md").write_text(
+            "## Thành viên\n\n| MSSV | Họ và tên | Mã vai | Phần việc |\n"
+            "| --- | --- | --- | --- |\n| 2A202603226 | Quyen | P1 | QC |\n", encoding="utf-8")
+        report = "report/team/2A202603226_LuongVanQuyen.md"
+        (self.root / report).parent.mkdir(parents=True)
+        (self.root / report).write_text("report", encoding="utf-8")
+        self.assertEqual(team_members(self.root), {"2A202603226"})
+        check_member_reports(self.root, {report})
+        self.assertIsNotNone(FINAL_ADDITIONS.fullmatch(report))
+
 
     def test_missing_root_cause_warns_without_blocking_diagnosis(self):
         ket = self.root / "ket-qua"

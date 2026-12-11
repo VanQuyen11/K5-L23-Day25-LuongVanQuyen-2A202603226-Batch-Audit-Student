@@ -11,11 +11,13 @@ Two kinds of rules, found by name:
   batch_rule_*(lot, ctx)  -> {"flag": bool, "type": "L-…", "evidence": {...}} for a whole lot
 `lot` is the list of every box in the lot (all frames). `ctx` gives ctx.points_in(box),
 ctx.ground_z(box) and ctx.neighbors(box, r), each read from the frame the box belongs to.
-The starter ships three box rules from Day 24 and ONE lot rule (median box base per class).
-The other lot rules, and the thresholds, are the group's work: write them from audit_plan.md.
+Rules follow audit_plan.md: base, dimensions, horizontal point-center displacement and
+Cyclist/Car heading. Reports retain sample sizes, distance buckets and peer-lot comparisons.
+All script flags are candidates; point counts and nearby-car headings are not ground truth.
 """
 
 import argparse
+from collections import Counter
 import csv
 import json
 import math
@@ -38,6 +40,8 @@ SIZES = {
 REF_BASE = {"Car": -1.74, "Truck": -1.65, "Bus": -1.73, "Cyclist": -1.56, "Pedestrian": -1.46}
 LOT_TYPES = ("L-YAW", "L-SIZE", "L-Z", "L-XY", "L-OTHER", "L-NONE")
 MAX_RANGE = 50.0
+MIN_CLASS = 5
+MIN_POINTS = 10
 
 
 class LotContext:
@@ -49,6 +53,9 @@ class LotContext:
         for box in boxes:
             self.by_frame.setdefault(box["frame"], []).append(box)
         self._points = {}
+        self._inside = {}
+        self._ground = {}
+        self.summary = None
 
     def points(self, frame):
         if frame not in self._points:
@@ -65,11 +72,21 @@ class LotContext:
         return pts, abs(c * dx + s * dy), abs(-s * dx + c * dy)
 
     def points_in(self, box):
+        key = (box["frame"], box["box_id"])
+        if key in self._inside:
+            return self._inside[key]
         pts, u, v = self.footprint(box)
-        return pts[(u <= box["l"] / 2) & (v <= box["w"] / 2) & (abs(pts[:, 2] - box["z"]) <= box["h"] / 2)]
+        self._inside[key] = pts[(u <= box["l"] / 2) & (v <= box["w"] / 2) & (abs(pts[:, 2] - box["z"]) <= box["h"] / 2)]
+        return self._inside[key]
 
     def ground_z(self, box):
         """5th percentile of the ring 0–4 m around the footprint, or None when the ring is too sparse."""
+        key = (box["frame"], box["box_id"])
+        if key not in self._ground:
+            self._ground[key] = self._estimate_ground(box)
+        return self._ground[key]
+
+    def _estimate_ground(self, box):
         pts, u, v = self.footprint(box)
         l, w = box["l"] / 2, box["w"] / 2
         z = pts[(u <= l + 4) & (v <= w + 4) & ((u > l) | (v > w)), 2]
@@ -106,10 +123,77 @@ def rule_points(box, ctx):
     return ["E6"] if len(ctx.points_in(box)) < 5 else []
 
 
+def centroid_offset(box, ctx):
+    points = ctx.points_in(box)
+    if len(points) < MIN_POINTS:
+        return None
+    center = np.mean(points[:, :2], axis=0)
+    return float(center[0] - box["x"]), float(center[1] - box["y"])
+
+
+def cyclist_heading(box, ctx):
+    if box["label"] != "Cyclist":
+        return None
+    cars = [b for b in ctx.neighbors(box, 8) if b["label"] == "Car"]
+    if not cars:
+        return None
+    car = min(cars, key=lambda b: math.hypot(b["x"] - box["x"], b["y"] - box["y"]))
+    return abs((box["yaw"] - car["yaw"] + math.pi) % math.tau - math.pi)
+
+
+def rule_centroid(box, ctx):
+    offset = centroid_offset(box, ctx)
+    return ["E7"] if offset is not None and math.hypot(*offset) > 0.3 else []
+
+
+def rule_heading(box, ctx):
+    # The nearest car is a proxy, not ground truth; camera confirmation is required.
+    angle = cyclist_heading(box, ctx)
+    return ["E1"] if angle is not None and angle > math.radians(135) else []
+
+
+def class_metrics(lot, ctx):
+    """Numeric evidence, including sample sizes. None means unavailable, never zero errors."""
+    if ctx.summary is not None:
+        return ctx.summary
+    result = {}
+    for cls in SIZES:
+        boxes = [b for b in lot if b["label"] == cls]
+        if not boxes:
+            continue
+        offsets = [o for b in boxes if (o := centroid_offset(b, ctx)) is not None]
+        ground = [base(b) - z for b in boxes if (z := ctx.ground_z(b)) is not None]
+        headings = [a for b in boxes if (a := cyclist_heading(b, ctx)) is not None]
+        dx = statistics.median(o[0] for o in offsets) if offsets else None
+        dy = statistics.median(o[1] for o in offsets) if offsets else None
+        norm = math.hypot(dx, dy) if offsets else None
+        aligned = 0
+        if norm:
+            aligned = sum(math.hypot(*o) > 1e-9 and
+                          (o[0] * dx + o[1] * dy) / (math.hypot(*o) * norm) >= math.cos(math.pi / 4)
+                          for o in offsets)
+        inside = sum(all(low <= b[k] <= high for k, (low, high) in zip("lwh", SIZES[cls])) for b in boxes)
+        result[cls] = {
+            "n": len(boxes), "n_frames": len({b["frame"] for b in boxes}),
+            "median_length": statistics.median(b["l"] for b in boxes),
+            "median_width": statistics.median(b["w"] for b in boxes),
+            "median_height": statistics.median(b["h"] for b in boxes),
+            "inside_size_fraction": inside / len(boxes),
+            "median_base": statistics.median(base(b) for b in boxes), "reference_base": REF_BASE[cls],
+            "n_ground": len(ground), "median_ground_delta": statistics.median(ground) if ground else None,
+            "n_centroid": len(offsets), "median_centroid_dx": dx, "median_centroid_dy": dy,
+            "centroid_shift_norm": norm, "centroid_direction_fraction": aligned / len(offsets) if offsets else None,
+            "n_heading_pairs": len(headings),
+            "reversed_fraction": sum(a > math.radians(135) for a in headings) / len(headings) if headings else None,
+        }
+    ctx.summary = result
+    return result
+
+
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
 
 def batch_rule_base(lot, ctx):
-    """Example: median box base per class against REF_BASE. Threshold 0.25 m is a placeholder."""
+    """H1: preliminary absolute base warning; local ground and other lots are evidence."""
     evidence, flag = {}, False
     for cls, ref in REF_BASE.items():
         values = [base(b) for b in lot if b["label"] == cls]
@@ -124,7 +208,38 @@ def batch_rule_base(lot, ctx):
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def batch_rule_size(lot, ctx):
+    metrics = class_metrics(lot, ctx)
+    suspect = []
+    for cls, row in metrics.items():
+        outside = any(not low <= row[key] <= high for key, (low, high) in
+                      zip(("median_length", "median_width", "median_height"), SIZES[cls]))
+        if row["n"] >= MIN_CLASS and outside and row["inside_size_fraction"] < 0.5:
+            suspect.append(cls)
+    return {"flag": bool(suspect), "type": "L-SIZE" if suspect else "L-NONE",
+            "evidence": {"candidate_classes": suspect, "min_class": MIN_CLASS,
+                         "outside_fraction_threshold": 0.5}}
+
+
+def batch_rule_xy(lot, ctx):
+    suspect = [cls for cls, row in class_metrics(lot, ctx).items()
+               if row["n_centroid"] >= MIN_CLASS and row["centroid_shift_norm"] > 0.3
+               and row["centroid_direction_fraction"] >= 0.6]
+    return {"flag": bool(suspect), "type": "L-XY" if suspect else "L-NONE",
+            "evidence": {"candidate_classes": suspect, "min_points": MIN_POINTS,
+                         "min_boxes": MIN_CLASS, "shift_threshold_m": 0.3,
+                         "direction_fraction_threshold": 0.6, "direction_tolerance_deg": 45}}
+
+
+def batch_rule_yaw(lot, ctx):
+    metrics = class_metrics(lot, ctx)
+    row = metrics.get("Cyclist", {})
+    flag = row.get("n_heading_pairs", 0) >= MIN_CLASS and row["reversed_fraction"] > 0.5
+    return {"flag": flag, "type": "L-YAW" if flag else "L-NONE",
+            "evidence": {"candidate_classes": ["Cyclist"] if flag else [],
+                         "neighbor_radius_m": 8, "angle_threshold_deg": 135,
+                         "fraction_threshold": 0.5, "min_pairs": MIN_CLASS,
+                         "camera_confirmation_required": True}}
 
 
 def read_lot(path):
@@ -176,24 +291,66 @@ def class_table(name, boxes):
 def run(lots):
     box_rules = [(n, f) for n, f in globals().items() if n.startswith("rule_") and callable(f)]
     lot_rules = [(n, f) for n, f in globals().items() if n.startswith("batch_rule_") and callable(f)]
-    report, flags, table = [], [], []
+    report, flags, table, all_metrics = [], [], [], {}
     for name, (lot_dir, path) in lots.items():
         boxes = read_lot(path)
         ctx = LotContext(lot_dir, boxes)
+        buckets = {}
         for box in boxes:
+            distance = math.hypot(box["x"], box["y"])
+            bucket = "0-15m" if distance < 15 else "15-30m" if distance <= 30 else "30-50m"
+            group = buckets.setdefault((box["label"], bucket), {"n": 0, "n_flagged": 0, "counts": Counter()})
+            group["n"] += 1
+            codes = set()
             for rule_name, rule in box_rules:
-                flags.extend((name, box["frame"], box["box_id"], box["label"], code, rule_name)
-                             for code in rule(box, ctx))
-        entries = []
+                found = rule(box, ctx)
+                codes.update(found)
+                flags.extend((name, box["frame"], box["box_id"], box["label"], code, rule_name) for code in found)
+            group["n_flagged"] += bool(codes)
+            group["counts"].update(codes)
+        metrics = class_metrics(boxes, ctx)
+        all_metrics[name] = metrics
+        rates = [{"class": cls, "distance": bucket, "n": row["n"],
+                  "n_flagged": row["n_flagged"], "counts": dict(row["counts"]),
+                  "rates": {code: n / row["n"] for code, n in row["counts"].items()}}
+                 for (cls, bucket), row in sorted(buckets.items())]
+        entries, checks = [], {}
         for rule_name, rule in lot_rules:
             result = rule(boxes, ctx)
             if result.get("type") not in LOT_TYPES or not isinstance(result.get("evidence", {}), dict):
                 raise ValueError(f"{rule_name} trả type ngoài {LOT_TYPES} hoặc evidence không phải dict")
+            checks[rule_name] = result
             if result.get("flag"):
                 entries.append({"lot": name, "flag": True, "type": result["type"],
-                                "evidence": result.get("evidence", {}), "rule": rule_name})
-        report.extend(entries or [{"lot": name, "flag": False, "type": "L-NONE", "evidence": {}}])
+                                "evidence": dict(result.get("evidence", {})), "rule": rule_name})
+        if not entries:
+            entries = [{"lot": name, "flag": False, "type": "L-NONE", "evidence": {}}]
+        for entry in entries:
+            entry["evidence"].update(class_metrics=metrics, box_rates=rates, checks=checks,
+                                     status="script_candidate_not_visually_confirmed")
+        report.extend(entries)
         table.extend(class_table(name, boxes))
+    # Leave-one-lot-out descriptive comparison; no post-hoc threshold changes.
+    for entry in report:
+        cross = {}
+        for cls, row in all_metrics[entry["lot"]].items():
+            peers = [(name, metrics[cls]) for name, metrics in all_metrics.items()
+                     if name != entry["lot"] and cls in metrics and metrics[cls]["n"] >= MIN_CLASS]
+            comparison = {"peer_lots": [name for name, _ in peers], "metrics": {}}
+            for key, count_key in (("median_base", "n"), ("median_length", "n"),
+                                   ("median_width", "n"), ("median_height", "n"),
+                                   ("median_ground_delta", "n_ground"),
+                                   ("median_centroid_dx", "n_centroid"), ("median_centroid_dy", "n_centroid"),
+                                   ("reversed_fraction", "n_heading_pairs")):
+                values = [other[key] for _, other in peers if other[count_key] >= MIN_CLASS and other[key] is not None]
+                baseline = statistics.median(values) if values else None
+                comparison["metrics"][key] = {
+                    "peer_count": len(values), "peer_median": baseline,
+                    "difference": row[key] - baseline if baseline is not None and row[key] is not None else None,
+                    "ratio": row[key] / baseline if key in ("median_length", "median_width", "median_height")
+                             and baseline and row[key] is not None else None}
+            cross[cls] = comparison
+        entry["evidence"]["cross_lot"] = cross
     return report, flags, table
 
 

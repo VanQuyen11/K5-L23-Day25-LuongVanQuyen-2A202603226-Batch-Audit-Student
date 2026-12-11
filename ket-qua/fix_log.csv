@@ -1,0 +1,2 @@
+lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
+lo1,box,Car,drop,s01f29:p18,pp_id=960 là xe ego không cần label theo xác nhận P4; tái tạo đúng thay đổi đã có trên CVAT,1,220 box toàn lô; có box ego,219 box toàn lô; đã bỏ đúng pp_id 960,Đã đối chiếu số liệu annotation CVAT; chưa mở 2 box khác để xác minh trực quan

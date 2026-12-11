@@ -1,0 +1,2 @@
+lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo1,s01f29,p18,Car,2,P4,Y,,,box,Y,pp_id=960; P4 xác nhận trực tiếp trong trao đổi ngày 2026-12-11 rằng đã mở và xóa xe ego vì không cần label; đây là box thừa ngoài phạm vi chứ không phải kết luận lỗi cả lô; thời điểm mở cụ thể chưa được cung cấp

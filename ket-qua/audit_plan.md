@@ -76,3 +76,5 @@ Các quy tắc được hỗ trợ soạn bằng AI phải kiểm lại bằng d
 ## 7. Thay đổi sau khóa (ghi giờ và lý do)
 
 Chưa có thay đổi sau bản kế hoạch ban đầu. Thời điểm commit/push phải lấy từ Git thực tế và GitHub, không ghi lùi hoặc coi ngày làm bù là giờ của buổi lab.
+
+- thay đổi 2026-12-11 16:13 GMT+7: bổ sung bằng chứng do P4 cung cấp sau khi soạn kế hoạch: đã xóa xe ego ở lo1/s01f29, pp_id=960 (p18 trong JSON gốc). Ghi 1 lượt đã xác nhận vào audit_log.csv, thuộc phần vòng 2 của lo1; tổng ngân sách dự kiến vẫn là 40. Chưa biết giờ mở cụ thể và chưa xác nhận có lượt khác ngoài nhật ký hay không. Giữ nguyên ngưỡng kiểm định ban đầu.

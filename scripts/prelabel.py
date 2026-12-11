@@ -17,16 +17,16 @@ proposed it and was closed unmerged), which is why pre-labels go through the SDK
 
 import argparse
 import csv
-import getpass
 import json
 import math
-import os
 from pathlib import Path
 import re
+import sys
 
 from scipy.optimize import linear_sum_assignment
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 FIELDS = "frame,id,class,x,y,z,l,w,h,yaw,occluded".split(",")
 CLASSES = {"Car", "Truck", "Bus", "Cyclist", "Pedestrian"}
@@ -200,10 +200,9 @@ def push_into(task, boxes, *, task_name=None):
 
 
 def cvat_client(args):
-    from cvat_sdk import make_client
+    from labkit.cvat_auth import connect
 
-    secret = os.environ.get("CVAT_PASSWORD") or getpass.getpass("Mật khẩu CVAT: ")
-    return make_client(args.host, credentials=(args.user, secret))
+    return connect(args.host, args.user)
 
 
 def cmd_push(args):

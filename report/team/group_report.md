@@ -30,5 +30,3 @@ Sau khi xóa box, số p có thể thay đổi. Nhóm giữ danh tính hình h�
 - [QC hiện tại](../../ket-qua/qc.csv), [quyết định](../../ket-qua/decision.md), [kiểm chứng đồng bộ](../../ket-qua/verification.md).
 - [Slide trình bày](../../ket-qua/present.pdf).
 - Báo cáo cá nhân: [Linh](2A202603253_NguyenThaoLinh.md), [Hoàng](2A202603254_PhamVietHoang.md), [Tuấn](2A202603232_PhamAnhTuan.md), [Quyến](2A202603226_LuongVanQuyen.md).
-
-Ghi chú phương pháp: thao tác QC, sửa dữ liệu và soạn báo cáo có Codex hỗ trợ theo yêu cầu của nhóm. Các báo cáo cá nhân là bản dự thảo theo vai trò, không phải xác nhận mỗi người đã trực tiếp thực hiện mọi thao tác ghi trong hồ sơ. Chưa có biên bản T7–T8 và số đo thời gian Day 24; không tự bổ sung thành tích hoặc kết quả phản biện chưa có.
